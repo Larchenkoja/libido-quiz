@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Почему пропало либидо — тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F9F4F4;
+    --bg-card: #FFFFFF;
+    --bg-card2: #F5EEEE;
+    --burgundy: #7B1D2E;
+    --burgundy-deep: #5A1220;
+    --burgundy-mid: #A63248;
+    --burgundy-light: #C4566A;
+    --burgundy-pale: #F2E0E3;
+    --burgundy-softest: #FAF0F1;
+    --rose: #E8A0AD;
+    --ink: #2A1518;
+    --ink-muted: #6B4049;
+    --ink-faint: #B08A90;
+    --border: rgba(123,29,46,0.12);
+    --border-mid: rgba(123,29,46,0.22);
+    --border-strong: rgba(123,29,46,0.4);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 40% at 90% 5%, rgba(196,86,106,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 5% 95%, rgba(123,29,46,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 560px;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .site-header {
+    padding: 36px 0 0;
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .site-header .author {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+  }
+
+  .site-header .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--burgundy);
+    letter-spacing: .04em;
+  }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* START */
+  .start-eyebrow {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-bottom: 20px;
+  }
+
+  .start-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 9vw, 56px);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .start-title em {
+    font-style: italic;
+    color: var(--burgundy);
+  }
+
+  .start-line {
+    width: 36px;
+    height: 1px;
+    background: var(--burgundy-light);
+    margin: 26px 0;
+    opacity: .5;
+  }
+
+  .start-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+
+  .start-meta {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--burgundy-light); opacity: .5; }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--burgundy);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+
+  .btn-primary:hover { background: var(--burgundy-deep); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: .35; cursor: default; transform: none; }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-mid);
+    color: var(--ink-muted);
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--burgundy-light); color: var(--burgundy); }
+
+  /* QUIZ */
+  .quiz-top { margin-bottom: 36px; }
+
+  .progress-track {
+    height: 2px;
+    background: var(--burgundy-pale);
+    border-radius: 1px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--burgundy);
+    border-radius: 1px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+  }
+
+  .q-counter {
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 18px;
+  }
+
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 5.5vw, 32px);
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  /* OPTIONS */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .opt {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px 15px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s, transform .1s;
+    line-height: 1.55;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .opt::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--burgundy);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+
+  .opt:hover {
+    border-color: var(--border-strong);
+    color: var(--ink);
+    background: var(--burgundy-softest);
+    transform: translateX(2px);
+  }
+
+  .opt.selected {
+    border-color: var(--burgundy);
+    background: var(--burgundy-pale);
+    color: var(--burgundy-deep);
+    font-weight: 400;
+  }
+
+  .opt.selected::after { opacity: 1; }
+
+  /* NAV */
+  .quiz-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* RESULT */
+  .result-eyebrow {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-bottom: 16px;
+  }
+
+  .result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 6.5vw, 44px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .result-sub {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-bottom: 28px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+
+  /* CAUSE CARD */
+  .cause-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--burgundy);
+    box-shadow: 0 1px 4px rgba(123,29,46,0.05);
+  }
+
+  .cause-card.secondary {
+    border-left-color: var(--rose);
+    background: var(--bg-card2);
+    box-shadow: none;
+  }
+
+  .cause-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cause-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .cause-badge {
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 50px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .badge-high { background: var(--burgundy-pale); color: var(--burgundy-deep); border: 1px solid var(--border-strong); }
+  .badge-mid  { background: #FBF0EC; color: #854F0B; border: 1px solid rgba(133,79,11,.2); }
+  .badge-low  { background: var(--bg-card2); color: var(--ink-faint); border: 1px solid var(--border); }
+
+  .cause-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .cause-tip {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+    line-height: 1.7;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* OK */
+  .ok-card {
+    background: #F0F7EE;
+    border: 1px solid rgba(58,107,56,.2);
+    border-left: 3px solid #5A8A57;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 10px;
+  }
+
+  .ok-card .cause-name { color: #27500A; }
+  .ok-card .cause-desc { color: #4A7A47; }
+
+  /* CTA */
+  .cta-block {
+    margin-top: 32px;
+    background: var(--burgundy);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+  }
+
+  .cta-label {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    opacity: .8;
+    margin-bottom: 12px;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 300;
+    line-height: 1.25;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .cta-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 22px;
+  }
+
+  .btn-tg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: var(--burgundy);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .btn-tg:hover { background: var(--rose); color: var(--burgundy-deep); }
+
+  .result-footer { margin-top: 20px; text-align: center; }
+
+  .site-footer {
+    margin-top: 64px;
+    padding-bottom: 32px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: .05em;
+  }
+
+  .arrow {
+    width: 14px; height: 14px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding: 0 16px 64px; }
+    .cta-block { padding: 22px 18px 20px; }
+    .cause-card { padding: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="site-header">
+    <div class="author">сексолог</div>
+    <div class="logo">Женя Ларченко</div>
+  </header>
+
+  <div class="screen active" id="s-start">
+    <div class="start-eyebrow">Бесплатный тест</div>
+    <h1 class="start-title">Почему пропало<br><em>либидо?</em></h1>
+    <div class="start-line"></div>
+    <p class="start-desc">Желание не исчезает просто так. За этим всегда стоит конкретная причина — стресс, прошлый опыт, отношения, связь с телом или убеждения о себе. Тест поможет найти твою.</p>
+    <div class="start-meta">
+      <span>7 вопросов</span>
+      <div class="dot"></div>
+      <span>2 минуты</span>
+      <div class="dot"></div>
+      <span>без регистрации</span>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">Начать тест <span class="arrow"></span></button>
+  </div>
+
+  <div class="screen" id="s-quiz">
+    <div class="quiz-top">
+      <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+      <div class="q-counter" id="qcounter"></div>
+      <div class="q-text" id="qtext"></div>
+    </div>
+    <div class="options" id="opts"></div>
+    <div class="quiz-nav">
+      <button class="btn-ghost" id="bbk" onclick="prev()" style="visibility:hidden">← Назад</button>
+      <button class="btn-primary" id="bnx" onclick="next()" disabled>Далее <span class="arrow"></span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="s-result">
+    <div class="result-eyebrow">Твой результат</div>
+    <h2 class="result-title" id="rtitle"></h2>
+    <p class="result-sub" id="rsub"></p>
+    <div id="rcards"></div>
+    <div class="cta-block" id="rcta"></div>
+    <div class="result-footer">
+      <button class="btn-ghost" onclick="startQuiz()" style="margin-top:12px">Пройти ещё раз</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">@jenylar2002 · 18+</footer>
+
+</div>
+
+<script>
+const Q = [
+  { text: "Как ты оцениваешь свой уровень стресса за последние 3 месяца?", opts: [
+    { text: "Постоянно в режиме «надо выживать» — всё срочно, сил ни на что нет", s: {stress:3} },
+    { text: "Усталость есть, но в целом справляюсь", s: {stress:1} },
+    { text: "Стресс минимальный, я в потоке и в ресурсе", s: {} }
+  ]},
+  { text: "Как ты засыпаешь и просыпаешься?", opts: [
+    { text: "Трудно засыпаю, просыпаюсь уставшей — сон вообще не восстанавливает", s: {stress:2} },
+    { text: "Бывает по-разному, иногда хорошо, иногда нет", s: {stress:1} },
+    { text: "Сплю хорошо, встаю со свежей головой", s: {} }
+  ]},
+  { text: "Когда ты думаешь о сексе, что первым приходит на ум?", opts: [
+    { text: "«Ещё одно дело» — нет ни сил, ни желания даже думать об этом", s: {stress:2,body:1} },
+    { text: "Желание есть, но сразу появляется тревога, стыд или неловкость", s: {beliefs:3} },
+    { text: "Хочется, но сейчас нет подходящего партнёра или момента", s: {relation:2} },
+    { text: "Обожаю секс и с удовольствием думаю о близости с партнёром", s: {} }
+  ]},
+  { text: "Как ты относишься к своему телу прямо сейчас?", opts: [
+    { text: "Тело вызывает стыд, раздражение или недовольство", s: {beliefs:2,body:2} },
+    { text: "Я почти не чувствую своё тело — оно как будто существует отдельно от меня", s: {body:3,trauma:1} },
+    { text: "Нейтрально — не думаю об этом особо", s: {body:1} },
+    { text: "Отношусь к себе с любовью и заботой, принимаю своё тело", s: {} }
+  ]},
+  { text: "Есть ли в твоей жизни прошлый опыт, который до сих пор тяжело вспоминать — болезненные отношения, потери, обиды, что-то из детства?", opts: [
+    { text: "Да, и я чувствую, что это до сих пор на меня влияет — я ношу это в себе", s: {trauma:3} },
+    { text: "Что-то есть, но я не связываю это с желанием или сексуальностью", s: {trauma:2} },
+    { text: "Было, но я уже проработала это и не чувствую тяжести", s: {} }
+  ]},
+  { text: "Как ты ощущаешь близость с партнёром? (если партнёра нет — ответь про последние отношения)", opts: [
+    { text: "Мы эмоционально далеко друг от друга — нет тепла, понимания, ощущения «своего»", s: {relation:3} },
+    { text: "Эмоционально мы близки, но сексуального желания к нему нет", s: {relation:2} },
+    { text: "Бывают моменты близости, но в целом чего-то важного не хватает", s: {relation:1} },
+    { text: "Я чувствую себя желанной, любимой и в безопасности рядом с ним", s: {} }
+  ]},
+  { text: "Какие мысли о себе всплывают, когда речь заходит о сексе или твоей сексуальности?", opts: [
+    { text: "«Я не сексуальная», «с моим телом что-то не так», «нормальные женщины так себя не чувствуют»", s: {beliefs:3} },
+    { text: "«Это не для меня», «в моём возрасте уже не хотят», «мне не положено»", s: {beliefs:2} },
+    { text: "Особых мыслей нет — я просто очень устала и не до этого", s: {stress:2} },
+    { text: "Я чувствую себя сексуальной и принимаю свою сексуальность", s: {} }
+  ]}
+];
+
+const CAUSES = {
+  stress:   { label: "Хронический стресс и выгорание", desc: "Твой организм работает в режиме выживания. Кортизол вытесняет гормоны удовольствия — окситоцин, дофамин, серотонин. На желание буквально нет ресурса: он весь уходит на то, чтобы просто держаться.", tip: "Первый шаг — снизить нагрузку на нервную систему и вернуть в жизнь маленькие источники радости. Это меняет биохимию." },
+  trauma:   { label: "Непрожитые чувства и прошлый болезненный опыт", desc: "Прошлый опыт занимает огромное количество энергии — даже если ты об этом не думаешь каждый день. Психика защищается и «выключает» желание, чтобы не чувствовать боль.", tip: "Здесь важно работать бережно и системно — не через силу, а через постепенное возвращение к себе." },
+  relation: { label: "Отсутствие эмоционального контакта в отношениях", desc: "Желание к партнёру рождается на нескольких уровнях: тело, безопасность, чувства, ценности. Если хотя бы один «выключен» — либидо гаснет. Это не значит, что отношения плохие — просто нужна работа.", tip: "Иногда желание возвращается, когда появляется ощущение, что тебя слышат, принимают и ты в безопасности." },
+  body:     { label: "Потеря связи с телом и чувственностью", desc: "Ты живёшь больше в голове, чем в ощущениях. Тело стало «транспортным средством», а не источником удовольствия. Это формируется годами — и поддаётся работе.", tip: "Возвращение в тело — это постепенный процесс через маленькие ежедневные практики." },
+  beliefs:  { label: "Негативные убеждения о себе и своей сексуальности", desc: "«Я не сексуальная», «мне не положено хотеть» — такие мысли буквально блокируют желание на уровне нейрохимии. Ты не плохая и не сломленная. Это убеждения, которые можно менять.", tip: "Работа с убеждениями — один из самых мощных инструментов восстановления либидо." }
+};
+
+const MAX = { stress:7, trauma:5, relation:6, body:6, beliefs:7 };
+let answers = {}, cur = 0;
+
+function startQuiz() {
+  answers = {}; cur = 0;
+  renderQ(); showScreen('s-quiz');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQ() {
+  const q = Q[cur];
+  document.getElementById('prog').style.width = ((cur / Q.length) * 100) + '%';
+  document.getElementById('qcounter').textContent = 'Вопрос ' + (cur+1) + ' из ' + Q.length;
+  document.getElementById('qtext').textContent = q.text;
+  const sel = answers[cur] !== undefined ? answers[cur] : null;
+  const container = document.getElementById('opts');
+  container.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (sel === i ? ' selected' : '');
+    btn.textContent = o.text;
+    btn.onclick = () => pick(i);
+    container.appendChild(btn);
+  });
+  document.getElementById('bnx').disabled = sel === null;
+  document.getElementById('bnx').innerHTML = cur === Q.length - 1
+    ? 'Узнать результат <span class="arrow"></span>'
+    : 'Далее <span class="arrow"></span>';
+  document.getElementById('bbk').style.visibility = cur === 0 ? 'hidden' : 'visible';
+}
+
+function pick(i) {
+  answers[cur] = i;
+  document.querySelectorAll('.opt').forEach((b, j) => { b.className = 'opt' + (j === i ? ' selected' : ''); });
+  document.getElementById('bnx').disabled = false;
+}
+
+function next() {
+  if (answers[cur] === undefined) return;
+  if (cur < Q.length - 1) { cur++; renderQ(); } else showResult();
+}
+
+function prev() { if (cur > 0) { cur--; renderQ(); } }
+
+function showResult() {
+  const totals = { stress:0, trauma:0, relation:0, body:0, beliefs:0 };
+  Q.forEach((q, qi) => {
+    if (answers[qi] !== undefined)
+      Object.entries(q.opts[answers[qi]].s).forEach(([k,v]) => { totals[k] += v; });
+  });
+
+  const scored = Object.entries(totals)
+    .map(([k,v]) => ({ k, v, pct: v > 0 ? Math.round((v / MAX[k]) * 100) : 0 }))
+    .filter(x => x.v > 0).sort((a,b) => b.pct - a.pct);
+
+  const allOk = scored.length === 0;
+  const singleLeader = scored.length === 1 || (scored.length > 1 && (scored[0].pct - scored[1].pct) > 20);
+
+  document.getElementById('rtitle').textContent = allOk
+    ? "У тебя всё хорошо с либидо"
+    : singleLeader ? "Нашли главную причину" : "У тебя несколько причин";
+
+  document.getElementById('rsub').textContent = allOk
+    ? "Судя по ответам, явных блокировок нет. Это здорово! Но это не предел — сексуальность можно развивать и углублять бесконечно."
+    : singleLeader
+      ? "У тебя есть одна ведущая причина — именно с неё стоит начать работу. Хорошая новость: когда знаешь причину, работать становится в разы эффективнее."
+      : "Это очень распространено — причины часто переплетаются и усиливают друг друга. Хорошая новость: работая с одной, ты автоматически облегчаешь остальные.";
+
+  const cards = document.getElementById('rcards');
+  cards.innerHTML = '';
+
+  if (allOk) {
+    cards.innerHTML = '<div class="cause-card ok-card"><div class="cause-header"><div class="cause-name">Ты в хорошем месте</div></div><div class="cause-desc">Твои ответы говорят о том, что уровень стресса под контролем, связь с телом есть, в отношениях тепло и безопасность, а негативных убеждений о себе немного. Это действительно редкость — и это результат твоей работы над собой.</div></div>';
+  } else {
+    scored.slice(0, 3).forEach((x, idx) => {
+      const c = CAUSES[x.k];
+      const bc = x.pct >= 55 ? 'badge-high' : x.pct >= 30 ? 'badge-mid' : 'badge-low';
+      const bl = x.pct >= 55 ? 'Высокий уровень' : x.pct >= 30 ? 'Средний уровень' : 'Есть признаки';
+      const d = document.createElement('div');
+      d.className = 'cause-card' + (idx > 0 ? ' secondary' : '');
+      d.innerHTML = '<div class="cause-header"><div class="cause-name">' + (idx===0?'🔑 ':'') + c.label + '</div><span class="cause-badge ' + bc + '">' + bl + '</span></div><div class="cause-desc">' + c.desc + '</div><div class="divider"></div><div class="cause-tip">' + c.tip + '</div>';
+      cards.appendChild(d);
+    });
+  }
+
+  const ctaTitle = allOk ? "Хочешь сделать свою сексуальную жизнь ещё глубже и ярче?" : "Хочешь разобраться с этим системно?";
+  const ctaDesc = allOk
+    ? "Даже когда всё хорошо, есть куда расти — в чувственности, в глубине ощущений, в близости с партнёром. Именно над этим мы работаем на сессиях."
+    : "Это именно то, с чем я работаю на еженедельных сессиях — под твою конкретную причину, без общих советов. Первый шаг — написать мне.";
+
+  document.getElementById('rcta').innerHTML = '<div class="cta-label">Работа со мной</div><div class="cta-title">' + ctaTitle + '</div><div class="cta-desc">' + ctaDesc + '</div><a class="btn-tg" href="https://t.me/jenylar2002" target="_blank">Написать в Telegram <span class="arrow" style="border-color:var(--burgundy)"></span></a>';
+
+  showScreen('s-result');
+}
+</script>
+</body>
+</html>
