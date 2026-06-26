@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Убеждения, которые мешают кайфовать от секса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F2EB;
+    --sand: #EDE5D8;
+    --burgundy: #7B2D3E;
+    --burgundy-deep: #5A1220;
+    --burgundy-light: #A84458;
+    --burgundy-pale: #F2E0E4;
+    --burgundy-softest: #FAF0F2;
+    --rose: #D4A0A8;
+    --rose-pale: #F5E5E8;
+    --gold: #C9A96E;
+    --ink: #2C1F1F;
+    --ink-muted: #6B4049;
+    --ink-faint: #B08A90;
+    --border: rgba(123,45,62,0.12);
+    --border-mid: rgba(123,45,62,0.22);
+    --border-strong: rgba(123,45,62,0.4);
+    --white: #FDFAF7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 40% at 90% 0%, rgba(201,169,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 5% 90%, rgba(123,45,62,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 580px;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .site-header {
+    padding: 36px 0 0;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .site-header .author {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+  }
+
+  .site-header .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--burgundy);
+    letter-spacing: .04em;
+  }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* INTRO */
+  .intro-eyebrow {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .intro-title em {
+    font-style: italic;
+    color: var(--burgundy);
+  }
+
+  .intro-line {
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px 0;
+    opacity: .6;
+  }
+
+  .intro-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+
+  .intro-hint {
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-style: italic;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--burgundy);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+
+  .btn-primary:hover { background: var(--burgundy-deep); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-mid);
+    color: var(--ink-muted);
+    border-radius: 50px;
+    padding: 10px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--burgundy-light); color: var(--burgundy); }
+
+  /* CHECKER */
+  .checker-header {
+    margin-bottom: 32px;
+  }
+
+  .counter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 12px 18px;
+    background: var(--white);
+    border-radius: 50px;
+    border: 1px solid var(--border);
+  }
+
+  .counter-label {
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: .04em;
+  }
+
+  .counter-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--burgundy);
+  }
+
+  .btn-result {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--burgundy);
+    color: var(--white);
+    border: none;
+    border-radius: 50px;
+    padding: 11px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background .2s;
+    opacity: .4;
+    pointer-events: none;
+  }
+
+  .btn-result.active { opacity: 1; pointer-events: all; }
+  .btn-result.active:hover { background: var(--burgundy-deep); }
+
+  /* CATEGORY */
+  .category {
+    margin-bottom: 32px;
+  }
+
+  .cat-title {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .beliefs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* BELIEF ITEM */
+  .belief-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .belief-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--burgundy);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+
+  .belief-item:hover {
+    border-color: var(--border-mid);
+    background: var(--burgundy-softest);
+  }
+
+  .belief-item.checked {
+    border-color: var(--burgundy);
+    background: var(--burgundy-pale);
+  }
+
+  .belief-item.checked::before { opacity: 1; }
+
+  .belief-check {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, border-color .15s;
+    margin-top: 1px;
+  }
+
+  .belief-item.checked .belief-check {
+    background: var(--burgundy);
+    border-color: var(--burgundy);
+  }
+
+  .belief-check svg {
+    opacity: 0;
+    transition: opacity .15s;
+  }
+
+  .belief-item.checked .belief-check svg { opacity: 1; }
+
+  .belief-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    transition: color .15s;
+    flex: 1;
+  }
+
+  .belief-item.checked .belief-text {
+    color: var(--burgundy-deep);
+  }
+
+  /* RESULT */
+  .result-eyebrow {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .result-score {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--burgundy);
+    background: var(--burgundy-pale);
+    border: 1px solid var(--border-strong);
+    border-radius: 50px;
+    padding: 4px 14px;
+    margin-bottom: 24px;
+  }
+
+  .result-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--burgundy);
+  }
+
+  .result-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+
+  .cta-block {
+    margin-top: 32px;
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+  }
+
+  .cta-label {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    opacity: .7;
+    margin-bottom: 12px;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .cta-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(253,250,247,.6);
+    margin-bottom: 22px;
+  }
+
+  .btn-tg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    color: var(--burgundy);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .btn-tg:hover { background: var(--rose-pale); }
+
+  .result-footer { margin-top: 20px; text-align: center; }
+
+  .site-footer {
+    margin-top: 64px;
+    padding-bottom: 32px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: .05em;
+  }
+
+  .arrow {
+    width: 13px; height: 13px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding: 0 16px 64px; }
+    .cta-block { padding: 22px 18px 20px; }
+    .counter-bar { padding: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="site-header">
+    <div class="author">сексолог</div>
+    <div class="logo">Евгения Ларченко</div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="screen active" id="s-intro">
+    <div class="intro-eyebrow">Бесплатный чек-лист</div>
+    <h1 class="intro-title">Убеждения,<br>которые мешают<br><em>кайфовать от секса</em></h1>
+    <div class="intro-line"></div>
+    <p class="intro-desc">Мы все несём в себе убеждения о сексе, теле и мужчинах, которые сформировались годами. Часть из них мешает расслабиться, получать удовольствие и чувствовать себя желанной.</p>
+    <p class="intro-hint">Отмечай те, которые откликаются. Даже если «немного». Даже если «иногда».</p>
+    <button class="btn-primary" onclick="showScreen('s-checker')">Начать <span class="arrow"></span></button>
+  </div>
+
+  <!-- CHECKER -->
+  <div class="screen" id="s-checker">
+
+    <div class="counter-bar">
+      <span class="counter-label">Отмечено убеждений</span>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="counter-num" id="counter">0</span>
+        <button class="btn-result" id="btn-result" onclick="showResult()">Узнать результат <span class="arrow"></span></button>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="cat-title">О себе и своей сексуальности</div>
+      <div class="beliefs-list">
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Я недостаточно сексуальная</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Я слишком зажатая, и это уже не изменить</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Мне не положено хотеть секса — я же приличная женщина</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Нормальным женщинам хочется, а со мной что-то не так</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">В моём возрасте уже не хотят и не хочется</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Говорить о своих желаниях — это стыдно и неловко</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="cat-title">О своём теле</div>
+      <div class="beliefs-list">
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Моё тело недостаточно привлекательное, чтобы меня можно было по-настоящему хотеть</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Сначала нужно похудеть / подтянуться — тогда смогу расслабиться в постели</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Я не умею двигаться сексуально</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Мне стыдно за то, как я выгляжу без одежды</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Мои реакции в сексе — звуки, мимика — это некрасиво</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="cat-title">О сексе</div>
+      <div class="beliefs-list">
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Секс — это обязанность, а не удовольствие</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Хороший секс бывает только в кино или у других, но не у меня</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Если я инициирую секс — значит навязываюсь</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Заниматься сексом ради собственного удовольствия — это эгоизм</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Мастурбация — это что-то постыдное</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Если во время секса больно или некомфортно — надо терпеть, так бывает</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Оргазм — это что-то труднодостижимое, точно не про меня</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="cat-title">О мужчинах</div>
+      <div class="beliefs-list">
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Мужчинам нужен только секс, больше я их не интересую</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Если я скажу, чего хочу в сексе — он подумает, что я распутная</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Мужчины не особо интересуются женским удовольствием</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Если я не хочу секса — он уйдёт к другой</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Хорошие мужчины не встречаются с женщинами, которые много хотят от секса</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="cat-title">Об отношениях и близости</div>
+      <div class="beliefs-list">
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">В долгих отношениях секс неизбежно становится скучным</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Говорить о сексе с партнёром — это неловко, лучше пусть всё происходит само</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Если я недовольна нашим сексом — лучше промолчать, чтобы не обидеть</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Близость опасна — люди всегда уходят или причиняют боль</div>
+        </div>
+        <div class="belief-item" onclick="toggle(this)">
+          <div class="belief-check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4L4 7.5L10 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="belief-text">Секс — единственное, чем я могу удержать партнёра рядом</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:8px;">
+      <button class="btn-result active" onclick="showResult()">Узнать результат <span class="arrow"></span></button>
+    </div>
+
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="s-result">
+    <div class="result-eyebrow">Твой результат</div>
+    <h2 class="result-title" id="res-title"></h2>
+    <div class="result-score" id="res-score"></div>
+    <div class="result-card">
+      <p id="res-text"></p>
+    </div>
+    <div class="cta-block" id="res-cta"></div>
+    <div class="result-footer">
+      <button class="btn-ghost" onclick="restart()" style="margin-top:12px">Пройти заново</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">@jenylar2002 · 18+</footer>
+
+</div>
+
+<script>
+let count = 0;
+
+function toggle(el) {
+  const was = el.classList.contains('checked');
+  el.classList.toggle('checked');
+  count += was ? -1 : 1;
+  document.getElementById('counter').textContent = count;
+  const btn = document.getElementById('btn-result');
+  if (btn) btn.classList.add('active');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showResult() {
+  let title, text, ctaTitle, ctaDesc;
+
+  if (count <= 4) {
+    title = "Блокировок немного";
+    text = "Убеждений мало — либо ты уже много проработала, либо твои ограничения лежат глубже и пока не видны. Расти всегда есть куда, и это всегда интересно 😊";
+    ctaTitle = "Хочешь сделать свою сексуальную жизнь ещё глубже и ярче?";
+    ctaDesc = "Даже когда всё относительно хорошо, есть куда расти — в удовольствии, в ощущениях, в отношениях с собой. Именно над этим мы работаем на сессиях.";
+  } else if (count <= 10) {
+    title = "Есть над чем поработать";
+    text = "Несколько убеждений точно влияют на то, как ты чувствуешь себя в сексе. Такой результат я вижу у большинства женщин, которые приходят ко мне на первую сессию. Хорошая новость — это меняется.";
+    ctaTitle = "Хочешь разобраться с этим системно?";
+    ctaDesc = "Это именно то, с чем я работаю на еженедельных сессиях — под твою конкретную ситуацию, без общих советов. Первый шаг — написать мне.";
+  } else if (count <= 18) {
+    title = "Убеждений много";
+    text = "Они занимают серьёзное место. Расслабиться в сексе, получать удовольствие, чувствовать себя желанной — всё это сложнее, когда внутри столько «нельзя» и «не так». При системной работе это меняется — я видела это не раз.";
+    ctaTitle = "Хочешь разобраться с этим системно?";
+    ctaDesc = "Это именно то, с чем я работаю на еженедельных сессиях — под твою конкретную ситуацию, без общих советов. Первый шаг — написать мне.";
+  } else {
+    title = "Ты несёшь очень много";
+    text = "Эти убеждения формировались годами — из воспитания, опыта, того, что говорили вокруг. Они стали такими привычными, что кажутся правдой о себе. Это не так. Это слои, которые снимаются — бережно и постепенно 🤍";
+    ctaTitle = "Хочешь разобраться с этим системно?";
+    ctaDesc = "Это именно то, с чем я работаю на еженедельных сессиях — под твою конкретную ситуацию, без общих советов. Первый шаг — написать мне.";
+  }
+
+  document.getElementById('res-title').textContent = title;
+  document.getElementById('res-score').textContent = 'Отмечено убеждений: ' + count;
+  document.getElementById('res-text').textContent = text;
+  document.getElementById('res-cta').innerHTML =
+    '<div class="cta-label">Работа со мной</div>' +
+    '<div class="cta-title">' + ctaTitle + '</div>' +
+    '<div class="cta-desc">' + ctaDesc + '</div>' +
+    '<a class="btn-tg" href="https://t.me/jenylar2002" target="_blank">Написать в Telegram <span class="arrow" style="border-color:var(--burgundy)"></span></a>';
+
+  showScreen('s-result');
+}
+
+function restart() {
+  count = 0;
+  document.getElementById('counter').textContent = '0';
+  document.querySelectorAll('.belief-item').forEach(el => el.classList.remove('checked'));
+  showScreen('s-checker');
+}
+</script>
+</body>
+</html>
